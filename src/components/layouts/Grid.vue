@@ -7,8 +7,43 @@ const cols = ref(3);
 const gap = ref(2);
 const selectedItemClasses = ref("");
 
+const rowClasses = {
+  1: "grid-rows-1",
+  2: "grid-rows-2",
+  3: "grid-rows-3",
+  4: "grid-rows-4",
+  5: "grid-rows-5",
+  6: "grid-rows-6",
+};
+
+const colClasses = {
+  1: "grid-cols-1",
+  2: "grid-cols-2",
+  3: "grid-cols-3",
+  4: "grid-cols-4",
+  5: "grid-cols-5",
+  6: "grid-cols-6",
+};
+
+const gapClasses = {
+  0: "gap-0",
+  1: "gap-1",
+  2: "gap-2",
+  3: "gap-3",
+  4: "gap-4",
+  5: "gap-5",
+  6: "gap-6",
+  7: "gap-7",
+  8: "gap-8",
+  9: "gap-9",
+  10: "gap-10",
+};
+
 const containerClasses = computed(() => {
-  return `grid grid-rows-${rows.value} grid-cols-${cols.value} gap-${gap.value} h-full w-full border border-gray-300 p-4 bg-gray-50`;
+  const rClass = rowClasses[rows.value] || "grid-rows-3";
+  const cClass = colClasses[cols.value] || "grid-cols-3";
+  const gClass = gapClasses[gap.value] || "gap-2";
+  return `grid ${rClass} ${cClass} ${gClass} h-full w-full border border-gray-300 p-4 bg-gray-50`;
 });
 
 const items = computed(() => {
